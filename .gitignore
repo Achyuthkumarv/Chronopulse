@@ -1,0 +1,25 @@
+# Build output
+target/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.db
+# Built packages (uv build), uploaded by publish.sh
+libs/chronopulse-python/dist/
+
+# Local secrets and logs
+.env
+*.log
+
+# OS
+.DS_Store

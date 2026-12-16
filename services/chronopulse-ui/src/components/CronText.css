@@ -1,0 +1,11 @@
+.cron {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cron-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}

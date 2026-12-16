@@ -1,0 +1,50 @@
+.run-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.report p {
+  margin: 4px 0 0;
+}
+.report-summary {
+  font-size: 15px;
+}
+.report-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.confidence {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* A meter: the unfilled track is a lighter step of the fill's own hue. */
+.confidence-track {
+  width: 140px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  overflow: hidden;
+}
+.confidence-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.evidence,
+.report ol {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

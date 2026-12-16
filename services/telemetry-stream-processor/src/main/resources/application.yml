@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: telemetry-stream-processor
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    # Its own database on the shared Postgres instance (created by infra/postgres-init).
+    url: ${TELEMETRY_DB_URL:jdbc:postgresql://localhost:5433/chronopulse_telemetry}
+    username: ${TELEMETRY_DB_USER:chronopulse}
+    password: ${TELEMETRY_DB_PASSWORD:chronopulse}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: telemetry-stream-processor
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    listener:
+      # Offsets are committed by the code, only after an event is fully processed.
+      ack-mode: manual_immediate
+      concurrency: 3
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+
+server:
+  port: ${SERVER_PORT:8082}
+
+logging:
+  level:
+    org.apache.kafka: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+telemetry:
+  detector:
+    window-seconds: 60
+    min-samples: 5
+    failure-rate-threshold: 0.5
+    cooldown-seconds: 60
+  # Execution log (execution_events), which also catches redelivered events. 7 days matches the
+  # topic's own retention: after that Kafka cannot redeliver an event anyway.
+  event-retention-days: 7
+  # Alerts and per-minute metrics.
+  retention-days: 30

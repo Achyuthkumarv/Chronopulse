@@ -1,0 +1,116 @@
+.dag-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.dag {
+  position: relative;
+}
+.dag svg {
+  position: absolute;
+  inset: 0;
+}
+.dag-edge {
+  fill: none;
+  stroke: var(--axis);
+  stroke-width: 1.5;
+}
+.dag-edge.done {
+  stroke: var(--ink-2);
+}
+.dag-arrowhead {
+  fill: var(--ink-2);
+}
+
+.dag-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 10px;
+  text-align: left;
+  border-radius: 8px;
+  border: 2px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) var(--wash), var(--surface));
+}
+.dag-node:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tone) calc(var(--wash) + 8%), var(--surface));
+}
+.dag-node.plain {
+  --tone: var(--axis);
+  background: var(--surface);
+}
+.dag-node.selected {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.dag-key {
+  font-weight: 600;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dag-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  font-size: 12px;
+}
+.dag-attempts {
+  margin-left: auto;
+  color: var(--ink-2);
+}
+
+/* Waiting for a worker: an outline only. */
+.dag-node.status-pending {
+  background: var(--surface);
+}
+/* Not reachable yet: quiet. */
+.dag-node.status-blocked {
+  border-style: dashed;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+/* Never ran: hatched at 45 degrees. */
+.dag-node.status-skipped {
+  border-style: dashed;
+  color: var(--ink-2);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--surface) 0 6px,
+    color-mix(in srgb, var(--neutral) 22%, var(--surface)) 6px 8px
+  );
+}
+/* Stopped by a cancel: dotted, hatched the other way (135 degrees) so it differs from skipped without colour. */
+.dag-node.status-cancelled {
+  border-style: dotted;
+  color: var(--ink-2);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--surface) 0 6px,
+    color-mix(in srgb, var(--neutral) 22%, var(--surface)) 6px 8px
+  );
+}
+/* A worker holds it: pulse. */
+.dag-node.status-leased {
+  animation: dag-pulse 1.2s ease-in-out infinite;
+}
+@keyframes dag-pulse {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--tone) 25%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dag-node.status-leased {
+    animation: none;
+  }
+}
+
+.dag-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

@@ -1,0 +1,66 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+}
+.topbar nav {
+  display: flex;
+  gap: 4px;
+}
+.topbar nav a {
+  color: var(--ink-2);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.topbar nav a:hover {
+  text-decoration: none;
+  background: var(--surface-2);
+}
+.topbar nav a.active {
+  color: var(--ink);
+  background: var(--surface-2);
+  font-weight: 500;
+}
+.health {
+  margin-left: auto;
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.health-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: default;
+}
+.health-dot {
+  font-size: 11px;
+}
+.health-item.up .health-dot {
+  color: var(--good);
+}
+.health-item.down .health-dot {
+  color: var(--critical);
+}
+.health-item.down {
+  color: var(--ink);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

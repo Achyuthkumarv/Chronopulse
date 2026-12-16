@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: chronopulse-server
+  threads:
+    virtual:
+      # Tomcat request handling, @Scheduled jobs and @Async all run on virtual threads.
+      enabled: true
+  datasource:
+    # Host port 5433 maps to the compose Postgres (see docker-compose.yml).
+    url: ${CHRONOPULSE_DB_URL:jdbc:postgresql://localhost:5433/chronopulse}
+    username: ${CHRONOPULSE_DB_USER:chronopulse}
+    password: ${CHRONOPULSE_DB_PASSWORD:chronopulse}
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        linger.ms: 5
+        # Fail fast while Kafka is down: the outbox keeps every event and retries the batch.
+        max.block.ms: 5000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+    admin:
+      operation-timeout: 5s
+      properties:
+        request.timeout.ms: 5000
+        default.api.timeout.ms: 5000
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    # Kafka clients print their whole configuration at INFO on every start.
+    org.apache.kafka: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,flyway,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+chronopulse:
+  # Blank: <hostname>-<random>. Set it to make worker ids stable across restarts.
+  worker-id: ${CHRONOPULSE_WORKER_ID:}
+  scheduling:
+    enabled: true
+  materializer:
+    poll-interval-ms: 1000
+    batch-size: 50
+  worker:
+    max-concurrency: 200
+    batch-size: 50
+    poll-interval-ms: 200
+    lease-seconds: 30
+    # Renew in-flight leases this often; keep it well under half the lease.
+    heartbeat-ms: 10000
+  dispatch:
+    # Shared with every client service. The default is for local development only.
+    hmac-secret: ${CHRONOPULSE_HMAC_SECRET:local-dev-secret}
+    connect-timeout-ms: 2000
+  retry:
+    # Delay before attempt n+1 = min(cap, base * 2^(n-1) +/- jitter): jitter first, then the cap
+    base-ms: 2000
+    cap-ms: 300000
+    jitter: 0.2
+  reaper:
+    interval-ms: 5000
+    batch-size: 500
+  telemetry:
+    enabled: true
+    publish-interval-ms: 500
+    batch-size: 200
+    retention-hours: 24

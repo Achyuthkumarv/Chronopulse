@@ -1,0 +1,39 @@
+/* Each tone sets --tone; badges, tags and DAG nodes all read it. */
+.tone-good { --tone: var(--good); }
+.tone-warning { --tone: var(--warning); }
+.tone-serious { --tone: var(--serious); }
+.tone-critical { --tone: var(--critical); }
+.tone-active { --tone: var(--accent); }
+.tone-waiting { --tone: var(--accent); }
+.tone-neutral { --tone: var(--neutral); }
+.tone-skipped { --tone: var(--neutral); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px 1px 6px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--tone) var(--wash), transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+}
+.badge-icon {
+  font-size: 11px;
+  width: 12px;
+  text-align: center;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--tone) 60%, transparent);
+  color: var(--ink);
+}
